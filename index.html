@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bem Instalado • Premium</title>
+
+<style>
+:root {
+  --gold: #d4af37;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #111, #000);
+  color: white;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 30px;
+}
+
+.header img {
+  width: 150px;
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+.header h1 {
+  color: var(--gold);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255,255,255,0.03);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(212,175,55,0.2);
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #222;
+  background: black;
+  color: white;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #b8962e, #f5d76e);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* TEXTAREA */
+textarea {
+  width: 100%;
+  height: 500px;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #000;
+  color: #f5d76e;
+  border: 1px solid var(--gold);
+
+  font-family: "Courier New", monospace;
+  white-space: pre;
+}
+
+/* ESCONDE PRINT AREA NA TELA 🔥 */
+#printArea {
+  display: none;
+}
+
+/* HIDDEN */
+.hidden {
+  display: none;
+}
+
+/* PRINT */
+@media print {
+  body * {
+    display: none;
+  }
+
+  #printArea {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    color: black;
+    font-family: "Courier New", monospace;
+    white-space: pre;
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUnQo5hsUTSLIMwLIkHx7jYZq_mQO1fg7A3gKsuqhDULi7UQ_m">
+  <h1>BEM INSTALADO</h1>
+</div>
+
+<div class="container">
+
+<input type="text" id="cliente" placeholder="Nome do cliente">
+
+<label><input type="radio" name="modo" value="peso" checked onchange="toggleCampos()"> Peso</label>
+<label><input type="radio" name="modo" value="faixas" onchange="toggleCampos()"> Faixas</label>
+
+<div id="campoPeso">
+  <input type="number" id="peso" placeholder="Peso (g)">
+</div>
+
+<div id="campoFaixas" class="hidden">
+  <input type="number" id="faixas" placeholder="Faixas">
+  <input type="number" id="altura" placeholder="Altura (m)">
+</div>
+
+<button onclick="calcular()">Calcular</button>
+
+<textarea id="resultado" readonly></textarea>
+
+<button onclick="imprimirRelatorio()">Imprimir</button>
+
+</div>
+
+<div id="printArea"></div>
+
+<script>
+function toggleCampos() {
+  const modo = document.querySelector('input[name="modo"]:checked').value;
+
+  document.getElementById('campoPeso').classList.toggle('hidden', modo !== 'peso');
+  document.getElementById('campoFaixas').classList.toggle('hidden', modo !== 'faixas');
+}
+
+function calcular() {
+  const cliente = document.getElementById("cliente").value;
+  const modo = document.querySelector('input[name="modo"]:checked').value;
+
+  if (!cliente) {
+    alert("Informe o cliente");
+    return;
+  }
+
+  const hoje = new Date().toLocaleDateString();
+  let texto = "";
+
+  if (modo === "peso") {
+    const peso = parseFloat(document.getElementById("peso").value);
+
+    if (isNaN(peso) || peso <= 0) {
+      alert("Peso inválido");
+      return;
+    }
+
+    const cola = peso * 27.44;
+    const agua = cola / 30;
+
+    texto = `CALCULADORA DE COLA - BEM INSTALADO
+==================================================
+
+📌 CLIENTE:
+Nome: ${cliente}
+Data: ${hoje}
+
+📐 DETALHES DO PROJETO:
+- Peso total do papel: ${peso.toFixed(3)} g
+
+📊 CÁLCULO DE COLA:
+- Cola necessária: ${cola.toFixed(2)}g
+- Água recomendada: ${agua.toFixed(2)}L
+
+==================================================
+🔧 PREPARO DA COLA
+==================================================
+
+1. Em um balde limpo, adicione ${agua.toFixed(2)} litros de água.
+2. Aos poucos, vá adicionando ${cola.toFixed(2)}g de cola.
+3. Misture bem até dissolver.
+4. Aguarde 20 a 30 minutos.
+5. Pronto para uso.
+
+==================================================
+🙌 AGRADECIMENTO FINAL
+==================================================
+
+A equipe Bem Instalado agradece pela confiança!`;
+
+  } else {
+    const faixas = parseInt(document.getElementById("faixas").value);
+    const altura = parseFloat(document.getElementById("altura").value);
+
+    if (isNaN(faixas) || isNaN(altura)) {
+      alert("Dados inválidos");
+      return;
+    }
+
+    const metros = faixas * altura;
+    const area = metros * 0.6;
+    const cola = metros * 4;
+    const agua = cola / 30;
+
+    texto = `CALCULADORA DE COLA - BEM INSTALADO
+==================================================
+
+📌 CLIENTE:
+Nome: ${cliente}
+Data: ${hoje}
+
+📐 DETALHES DO PROJETO:
+- Número de faixas: ${faixas}
+- Altura: ${altura.toFixed(2)} m
+- Área total: ${area.toFixed(2)} m²
+
+📊 CÁLCULO DE COLA:
+- Cola necessária: ${cola.toFixed(0)}g
+- Água recomendada: ${agua.toFixed(2)}L
+
+==================================================
+🔧 PREPARO DA COLA
+==================================================
+
+1. Adicione ${agua.toFixed(2)} litros de água.
+2. Misture aos poucos ${cola.toFixed(0)}g de cola aos poucos.
+3. Mexa contantemente até dissolver.
+4. Aguarde 20–30 minutos e misture novamente
+5. Pronto para uso.
+
+==================================================
+🌿 INFORMAÇÕES DA COLA
+==================================================
+
+Cola feita com amido de arroz - Produto natural
+Sem cheiro - Não é prejudicial à saúde 
+Ideal para ambientes internos e fechados
+
+==================================================
+🙌 AGRADECIMENTO FINAL
+==================================================
+
+A equipe Bem Instalado agradece pela confiança em nosso
+trabalho!
+📸 Após a preparação, compartilhe uma foto do
+resultado conosco.
+🌟 Avalie nosso atendimento.
+ Sua opinião é muito importante!`;
+  }
+
+  document.getElementById("resultado").value = texto;
+  document.getElementById("printArea").textContent = texto;
+}
+
+function imprimirRelatorio() {
+  const texto = document.getElementById("printArea").textContent;
+
+  if (!texto) {
+    alert("Gere o relatório primeiro");
+    return;
+  }
+
+  window.print();
+}
+</script>
+
+</body>
+</html>
